@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | FinanceCore Transfer</title>
+    <style>
+        /* Professional Full-Screen Background */
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Official Deep Corporate Gradient */
+            background: radial-gradient(circle at center, #1b263b 0%, #0d1b2a 100%);
+            overflow: hidden;
+        }
+
+        /* The Payment Card Container */
+        .payment-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #1b263b;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-header p {
+            margin: 5px 0 0;
+            color: #6c757d;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Input Styling */
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a4e69;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: #fdfdfd;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00b4d8;
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Green Pay Button */
+        .pay-button {
+            width: 100%;
+            background-color: #28a745; /* Success Green */
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .pay-button:hover {
+            background-color: #218838;
+        }
+
+        .pay-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Modal / Success Window */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 27, 42, 0.85);
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .success-window {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 101;
+            width: 320px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: #d4edda;
+            color: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+        }
+
+        .close-btn {
+            background: #1b263b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-container">
+        <div class="brand-header">
+            <h1>FINANCE<span style="color: #00b4d8;">CORE</span></h1>
+            <p>Secure Payment Gateway</p>
+        </div>
+
+        <div class="input-group">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="e.g. ALEX MORGAN">
+        </div>
+
+        <div class="input-group">
+            <label>Card Number (16 Digits)</label>
+            <input type="text" placeholder="0000 0000 0000 0000" maxlength="16">
+        </div>
+
+        <div class="card-meta">
+            <div class="input-group" style="flex: 2;">
+                <label>Expiration Date</label>
+                <input type="text" placeholder="MM / YY" maxlength="5">
+            </div>
+            <div class="input-group" style="flex: 1;">
+                <label>CVV</label>
+                <input type="password" placeholder="***" maxlength="3">
+            </div>
+        </div>
+
+        <button class="pay-button" onclick="handlePayment()">PAY NOW</button>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" width="40" style="margin: 0 5px; opacity: 0.6;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" width="30" style="margin: 0 5px; opacity: 0.6;">
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+    <div id="successWindow" class="success-window">
+        <div class="success-icon">✓</div>
+        <h2 style="color: #1b263b; margin: 0 0 10px 0;">Success!</h2>
+        <p style="color: #6c757d; font-size: 14px; margin: 0;">Your payment has been successfully processed and your account is being updated.</p>
+        <button class="close-btn" onclick="closeAll()">Go to Platform</button>
+    </div>
+
+    <script>
+        function handlePayment() {
+            // Logic to show the success window
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('successWindow').style.display = 'block';
+        }
+
+        function closeAll() {
+            // Logic to hide the window (usually would redirect back to the app)
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('successWindow').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
